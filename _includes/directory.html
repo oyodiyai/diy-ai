@@ -1,0 +1,37 @@
+{% comment %}
+The archive is still a complete list of links without JavaScript. Search and
+archive share the controls, so there's just one set of filters on each page.
+{% endcomment %}
+<section class="card reading-card directory" id="search-results" aria-label="Post directory"
+         data-archive-size="{{ site.archive_page_size }}" data-search-size="{{ site.search_page_size }}"
+         {% if include.archive %}data-archive{% else %}hidden{% endif %}>
+  <div class="directory-heading">
+    {% if include.archive %}<h1>Archive</h1>{% else %}<div id="search-heading"></div>{% endif %}
+    <a class="browse-link" href="{{ '/categories/' | relative_url }}">Browse categories</a>
+    <button class="exit-search" type="button" hidden>{% include icon.html name="close" %} Close search</button>
+  </div>
+  {% include filters.html %}
+  <div class="directory-meta" hidden>
+    <span id="match-count"></span>
+    <button type="button" id="reset-filters" hidden>Reset filters</button>
+  </div>
+  <div id="directory-items">
+    {% if include.archive %}
+      {% assign months = site.posts | group_by_exp: "post", "post.date | date: '%B %Y'" %}
+      {% for month in months %}
+        <h2 class="month">{{ month.name }} <span>{{ month.size }}</span></h2>
+        {% for entry in month.items %}
+          {% assign key = entry.categories | first | default: entry.kind | default: 'note' %}
+          <section class="archive-entry">
+            <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%b %-d' }}</time>
+            <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+            <span class="category-label {{ key | escape }}">{{ site.data.kinds[key].label | escape }}</span>
+          </section>
+        {% endfor %}
+      {% else %}
+        <p>No posts have been published yet.</p>
+      {% endfor %}
+    {% endif %}
+  </div>
+  <nav class="pager" id="directory-paging" aria-label="Results pages" hidden></nav>
+</section>

@@ -1,0 +1,23 @@
+<header class="site-header sticky-top">
+  <div class="container-xl topbar navbar">
+    <a href="{{ '/' | relative_url }}" class="brand" aria-label="{{ site.title | escape }} home">
+      <img src="{{ '/assets/images/mark.svg' | relative_url }}" alt="" width="42" height="42">
+      <span>{% if site.title == 'DIY AI' %}DIY <span class="brand-blue">AI</span>{% else %}{{ site.title | escape }}{% endif %}</span>
+    </a>
+    {% include navigation.html mode="desktop" %}
+    <div class="mobile-tools d-flex d-lg-none">
+      <button type="button" class="icon-button" id="search-toggle" aria-label="Search posts" aria-expanded="false" aria-controls="search-form">
+        {% include icon.html name="search" %}
+      </button>
+      <button type="button" class="icon-button" id="menu-toggle" aria-expanded="false" aria-haspopup="dialog" aria-controls="sidebar" aria-label="Open menu">
+        {% include icon.html name="menu" %}
+      </button>
+    </div>
+    <form id="search-form" role="search" autocomplete="off" method="get" action="{{ '/' | relative_url }}">
+      <button type="submit" class="search-submit" aria-label="Submit search">{% include icon.html name="search" %}</button>
+      <label class="visually-hidden" for="search">Search posts</label>
+      <input class="form-control" type="search" id="search" name="q" placeholder="Search posts…" maxlength="120">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>

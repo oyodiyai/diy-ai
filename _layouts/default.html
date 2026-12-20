@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' | escape }}">
+  {% include head.html %}
+  <body>
+    {% include icons.html %}
+    <a class="skip visually-hidden-focusable" href="#main">Skip to content</a>
+    {% include header.html %}
+    <div class="container-xl page-wrap">
+      <div class="row content-row">
+        <main class="col-12 col-lg-8" id="main" tabindex="-1" data-site="{{ site.title | escape }}" data-page-size="{{ site.paginate }}">
+          <div id="page-content">{{ content }}</div>
+          {% unless page.section == "archive" %}{% include directory.html %}{% endunless %}
+          <div class="visually-hidden" role="status" id="result-status"></div>
+        </main>
+        {% include sidebar.html %}
+      </div>
+    </div>
+    {% include footer.html %}
+    <div id="notice" class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<div class="col-lg-4 side-column">
+  <aside id="sidebar" class="offcanvas-lg offcanvas-end" tabindex="-1" aria-label="Blog menu">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title"><img src="{{ '/assets/images/mark.svg' | relative_url }}" alt="" width="29" height="29"> Menu</h2>
+      <button type="button" class="icon-button" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu">
+        {% include icon.html name="close" %}
+      </button>
+    </div>
+    <div class="offcanvas-body">
+      {% include navigation.html mode="mobile" %}
+      {% include sidebar/about.html %}
+      <section class="card side-card topics" id="topic-panel">
+        {% include sidebar/panel-heading.html text="Browse by Topic" target="topics" expanded=true %}
+        <nav aria-label="Browse by topic" id="topics">
+          {% include sidebar/topic-links.html %}
+        </nav>
+      </section>
+      {% include sidebar/featured.html %}
+      <div class="card side-card library-links d-none d-lg-flex">
+        <a class="category-link" href="{{ '/categories/' | relative_url }}"{% if page.section == 'categories' %} aria-current="page"{% endif %}>
+          {% include icon.html name="categories" %} Categories <span class="count">{{ site.data.kinds.size }}</span>
+        </a>
+        <a class="saved-link" href="{{ '/saved/' | relative_url }}"{% if page.section == 'saved' %} aria-current="page"{% endif %}>
+          {% include icon.html name="save" %} Saved Posts <span class="count">0</span>
+        </a>
+      </div>
+      <section class="card side-card page-index" hidden>
+        {% include sidebar/panel-heading.html text="On this page" target="jump-links" expanded=false %}
+        <nav id="jump-links" aria-label="On this page"></nav>
+      </section>
+    </div>
+  </aside>
+</div>

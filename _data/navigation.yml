@@ -1,0 +1,11 @@
+# Mobile uses its own expandable Topics panel. Saved and Categories
+# have dedicated links in the desktop sidebar and footer.
+- { key: home,       label: Home,       url: /,            icon: home }
+- { key: tutorials,  label: Tutorials,  url: /tutorials/,  icon: code }
+- { key: projects,   label: Projects,   url: /projects/,   icon: project }
+- { key: notes,      label: Notes,      url: /notes/,      icon: note }
+- { key: topics,     label: Topics,     dropdown: true }
+- { key: categories, label: Categories, url: /categories/, icon: categories, mobile_only: true }
+- { key: archive,    label: Archive,    url: /archive/,    icon: archive }
+- { key: about,      label: About,      url: /about/,      icon: about }
+- { key: saved,      label: Saved,      url: /saved/,      icon: save, mobile_only: true }

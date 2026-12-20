@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{% if paginator.page > 1 %}
+  {% capture older_title %}Older posts · Page {{ paginator.page }}{% endcapture %}
+  {% include view-heading.html title=older_title %}
+{% else %}
+  <h1 class="visually-hidden">Latest posts on {{ site.title | escape }}</h1>
+{% endif %}
+{{ content }}
+{% assign feed = paginator.posts | default: site.posts %}
+{% include post-list.html entries=feed %}
+{% include pagination.html %}

@@ -1,0 +1,7 @@
+<div id="post-list"{% if include.paged %} data-paged{% endif %}>
+  {% for entry in include.entries %}
+    {% include post-card.html entry=entry %}
+  {% else %}
+    <p class="card reading-card">No posts in this section yet.</p>
+  {% endfor %}
+</div>

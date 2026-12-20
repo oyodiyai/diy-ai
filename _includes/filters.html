@@ -1,0 +1,43 @@
+<div class="filter-bar" role="group" aria-label="Filter posts" hidden>
+  <label>
+    <span>Category</span>
+    <select name="category" class="form-select">
+      <option value="">All categories</option>
+      {% for pair in site.data.kinds %}
+        <option value="{{ pair[0] | escape }}">{{ pair[1].name | escape }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>Topic</span>
+    <select name="topic" class="form-select">
+      <option value="">All topics</option>
+      {% assign subjects = site.topics | sort: 'order' %}
+      {% for topic in subjects %}
+        <option value="{{ topic.key | escape }}">{{ topic.title | escape }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>Date</span>
+    <select name="date" class="form-select">
+      <option value="">All dates</option>
+      {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+      {% for year in years %}
+        <optgroup label="{{ year.name }}">
+          <option value="{{ year.name }}">All of {{ year.name }}</option>
+          {% assign months = year.items | group_by_exp: "post", "post.date | date: '%Y-%m'" %}
+          {% for month in months %}<option value="{{ month.name }}">{{ month.items.first.date | date: "%B %Y" }}</option>{% endfor %}
+        </optgroup>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>Sort by</span>
+    <select name="order" class="form-select">
+      <option value="relevance">Relevance</option>
+      <option value="newest">Newest</option>
+      <option value="oldest">Oldest</option>
+    </select>
+  </label>
+</div>

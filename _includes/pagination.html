@@ -1,0 +1,21 @@
+{% if paginator.total_pages > 1 %}
+  <nav id="paging" class="pager" aria-label="Post navigation">
+    {% if paginator.previous_page %}
+      <a href="{{ paginator.previous_page_path | relative_url }}" rel="prev">Newer</a>
+    {% endif %}
+    {% assign penultimate = paginator.total_pages | minus: 1 %}
+    {% for number in (1..paginator.total_pages) %}
+      {% assign distance = number | minus: paginator.page | abs %}
+      {% if paginator.total_pages <= 5 or number == 1 or number == paginator.total_pages or distance < 2 %}
+        {% assign page_path = site.paginate_path | replace: ':num', number %}
+        {% if number == 1 %}{% assign page_path = '/' %}{% endif %}
+        <a href="{{ page_path | relative_url }}" aria-label="Page {{ number }}"{% if number == paginator.page %} aria-current="page"{% endif %}>{{ number }}</a>
+      {% elsif number == 2 or number == penultimate %}
+        <span aria-hidden="true">…</span>
+      {% endif %}
+    {% endfor %}
+    {% if paginator.next_page %}
+      <a href="{{ paginator.next_page_path | relative_url }}" rel="next">Older</a>
+    {% endif %}
+  </nav>
+{% endif %}

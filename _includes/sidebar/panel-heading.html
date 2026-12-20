@@ -1,0 +1,6 @@
+<h2 class="panel-heading">
+  <span class="d-none d-lg-block">{{ include.text | escape }}</span>
+  <button type="button" class="panel-toggle d-lg-none" aria-expanded="{{ include.expanded }}" aria-controls="{{ include.target }}">
+    {{ include.text | escape }} {% include icon.html name="down" %}
+  </button>
+</h2>

@@ -1,0 +1,15 @@
+<section class="card side-card featured">
+  {% include sidebar/panel-heading.html text="Featured Posts" target="feature-list" expanded=true %}
+  <div class="feature-list" id="feature-list">
+    {% for pick in site.data.featured %}
+      {% assign feature = site.posts | where: "slug", pick.slug | first %}
+      {% if feature %}
+        {% assign feature_category = feature.categories | first | default: feature.kind | default: 'note' %}
+        <a href="{{ feature.url | relative_url }}"{% if page.url == feature.url %} aria-current="page"{% endif %}>
+          <span class="spot {{ pick.art }}" aria-hidden="true"></span>
+          <span>{{ feature.title | escape }}<small>{{ site.data.kinds[feature_category].label | escape }} · {% include duration.html entry=feature %}</small></span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

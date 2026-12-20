@@ -1,0 +1,21 @@
+{% assign article = include.entry %}
+{% assign category_id = article.categories | first | default: article.kind | default: 'note' %}
+{% assign category = site.data.kinds[category_id] %}
+<article class="card reading-card post" data-slug="{{ article.slug | escape }}"{% if include.saved %} hidden{% endif %}>
+  <header>
+    {% include post-meta.html entry=article category=category category_id=category_id %}
+    {% if include.single %}
+      <h1 class="post-title">{{ article.title | escape }}</h1>
+    {% else %}
+      <h2 class="post-title"><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+    {% endif %}
+  </header>
+  <div class="prose">
+    {% if article.cover %}
+      <img class="cover" src="{{ article.cover | relative_url }}" alt="{{ article.cover_alt | escape }}"
+        {% if article.cover_width and article.cover_height %}width="{{ article.cover_width }}" height="{{ article.cover_height }}"{% endif %}>
+    {% endif %}
+    {% if include.single %}{{ include.body }}{% else %}{{ article.content }}{% endif %}
+  </div>
+  {% include post-footer.html entry=article %}
+</article>

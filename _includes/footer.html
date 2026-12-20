@@ -1,0 +1,10 @@
+<footer class="container-xl site-footer">
+  <span>© {{ site.time | date: "%Y" }} {{ site.title | escape }}</span>
+  <nav aria-label="Footer">
+    <a href="{{ '/categories/' | relative_url }}">Categories</a>
+    <a href="{{ '/archive/' | relative_url }}">Archive</a>
+    <a href="{{ '/saved/' | relative_url }}">Saved posts</a>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+    <button type="button" id="back-top">Back to top</button>
+  </nav>
+</footer>

@@ -1,0 +1,20 @@
+_site/
+_preview/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+/vendor/
+.DS_Store
+
+# Local working drafts stay off the remote repository by default.
+_drafts/*
+!_drafts/.gitkeep
+
+# Local secrets, editor and external-drive files.
+.env
+.env.*
+._*
+*.log
+*.zip
+__pycache__/

@@ -1,0 +1,68 @@
+title: DIY AI
+tagline: Tutorials, projects and experiments
+description: Practical AI projects, tutorials and experiments by Tau-Mu Yi. Learn about language models, retrieval, agents and Python.
+author: Tau-Mu Yi
+sidebar_description: Practical tutorials and projects to help you build your own AI applications.
+lang: en
+timezone: America/Los_Angeles
+
+# Local defaults. The Pages workflow derives both values from the deployed site URL.
+url: ""
+baseurl: ""
+permalink: /posts/:slug/
+future: false
+strict_front_matter: true
+
+plugins:
+  - jekyll-paginate
+# Full articles per feed page. Archive and search use shorter summaries.
+paginate: 3
+archive_page_size: 12
+search_page_size: 5
+paginate_path: "/page/:num/"
+
+# Each topic file supplies both its public page and its sidebar entry.
+collections:
+  topics:
+    output: true
+    permalink: /topics/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      topics: []
+  - scope:
+      path: ""
+      type: topics
+    values:
+      layout: listing
+      section: topics
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: false
+  syntax_highlighter: none
+liquid:
+  error_mode: strict
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - DEPLOYMENT.md
+  - .github
+  - .gitignore
+  - .git
+  - .env
+  - .env.*
+  - scripts
+  - writer
+  - vendor
+  - _preview
+  - .bundle
+  - .jekyll-cache

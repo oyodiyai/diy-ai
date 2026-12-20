@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post editor — DIY AI</title>
+  <link rel="icon" href="../assets/images/mark.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="writer.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="markdown.js"></script>
+  <script defer src="writer.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v2M3 18l3-7h16l-3 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="container-xl topbar d-flex align-items-center">
+      <h1 class="brand mb-0">
+        <img src="../assets/images/mark.svg" alt="" width="42" height="42">
+        <span>DIY <span class="brand-blue">AI</span></span>
+        <span class="app-title">Writer</span>
+      </h1>
+      <button class="btn btn-light" type="button" id="new" aria-label="New post">
+        <svg class="icon" aria-hidden="true"><use href="#plus"/></svg>New
+      </button>
+      <button class="btn btn-outline-primary" type="button" id="open" aria-label="Open Markdown file">
+        <svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Open<span class="d-none d-sm-inline">&nbsp;file</span>
+      </button>
+      <input type="file" id="file" accept=".md,.markdown,text/markdown" hidden>
+    </div>
+  </header>
+
+  <main class="container-xl">
+    <noscript>Enable JavaScript to use this local editor.</noscript>
+    <div class="alert alert-danger" role="alert" id="error" hidden></div>
+    <form id="editor" autocomplete="off">
+      <section class="card manuscript" aria-label="Manuscript">
+        <label class="visually-hidden" for="title">Post title</label>
+        <input class="post-title" id="title" placeholder="Post title" required>
+        <div class="editor-bar">
+          <div class="view-switch" role="group" aria-label="Editor view">
+            <button type="button" id="edit" aria-pressed="true">Write</button>
+            <button type="button" id="inspect" aria-pressed="false">File preview</button>
+          </div>
+          <span id="words">0 words</span>
+        </div>
+        <div id="tools" class="d-flex" role="group" aria-label="Markdown formatting">
+          <button type="button" title="Heading" aria-label="Heading" data-style="heading">H<span>3</span></button>
+          <button type="button" title="Bold" aria-label="Bold" data-style="bold"><b>B</b></button>
+          <button type="button" title="Italic" aria-label="Italic" data-style="italic"><i>I</i></button>
+          <button type="button" title="Bulleted list" aria-label="Bulleted list" data-style="list">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>
+          </button>
+          <button type="button" title="Quotation" aria-label="Quotation" data-style="quote">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-5 6m-1-6h6M4 6v6m10-6h6v6q0 5-5 6m-1-6h6m-6-6v6"/></svg>
+          </button>
+          <button type="button" title="Code block" aria-label="Code block" data-style="code">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>
+          </button>
+          <button type="button" title="Link" aria-label="Link" data-style="link">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-5 0 4-4a4.25 4.25 0 0 1 6 6l-4 4m-2 0-4 4a4.25 4.25 0 0 1-6-6l4-4"/></svg>
+          </button>
+        </div>
+        <label class="visually-hidden" for="body">Post body in Markdown</label>
+        <textarea id="body" rows="12" placeholder="Start writing in Markdown…" spellcheck="true"></textarea>
+        <pre id="source" aria-label="Markdown file contents" tabindex="0" hidden></pre>
+        <p class="file-label mb-0"><span id="filename"></span></p>
+      </section>
+
+      <aside class="card settings" aria-labelledby="options">
+        <h2 id="options">Post details</h2>
+        <div>
+          <div class="d-flex justify-content-between align-items-baseline">
+            <label for="slug">URL slug</label>
+            <button id="generate" type="button">Use title</button>
+          </div>
+          <input class="form-control" id="slug" placeholder="my-first-post" pattern="[a-z0-9]+(-[a-z0-9]+)*" required
+                 title="Use lowercase letters, numbers and single hyphens" spellcheck="false" autocapitalize="off">
+        </div>
+        <div class="date-category">
+          <div>
+            <label for="category">Category</label>
+            <select class="form-select" id="category" required></select>
+          </div>
+          <div>
+            <label for="date">Post date</label>
+            <input class="form-control" id="date" type="date" min="1000-01-01" max="9999-12-31" required>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Topics</legend>
+          <div id="topics-list"></div>
+        </fieldset>
+        <p class="metadata-note mb-0" id="extras" hidden></p>
+        <div class="downloads">
+          <button class="btn btn-primary" type="submit" value="post">
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download post
+          </button>
+          <button class="btn btn-outline-primary" type="submit" value="draft" formnovalidate>
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download draft
+          </button>
+          <p id="status" role="status" class="mb-0">Move the downloaded file to <code>_posts/</code> or <code>_drafts/</code> in your project. Only posts use the date.</p>
+        </div>
+      </aside>
+    </form>
+  </main>
+</body>
+</html>

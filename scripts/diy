@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Run from the project with "bash scripts/diy setup" then "bash scripts/diy serve".
+# Do not modify the login shell or macOS system Ruby.
+set -eu
+cd "$(dirname "$0")/.."
+
+case "${1:-help}" in
+  help|-h|--help)
+    cat <<'USAGE'
+bash scripts/diy setup                 Install the locked gems
+bash scripts/diy serve [--drafts]      Start Jekyll on this computer
+bash scripts/diy build                 Build _site/
+bash scripts/diy pages SITE_URL        Build _site/ for a Pages URL locally
+bash scripts/diy preview               Refresh _preview/ for double-click use
+bash scripts/diy options               Refresh the Writer menus
+bash scripts/diy list                  Show published, scheduled and draft articles
+bash scripts/diy new "My Post"         Create _drafts/my-post.md
+bash scripts/diy check [--drafts]      Check articles before a build
+bash scripts/diy publish my-post [--date YYYY-MM-DD]
+bash scripts/diy unpublish my-post
+USAGE
+    exit 0 ;;
+esac
+
+# A Mac may still resolve /usr/bin/ruby after installing the keg-only ruby@3.3.
+if [ "$(uname -s)" = Darwin ]; then
+  prefix=""
+  if command -v brew >/dev/null 2>&1; then
+    prefix="$(brew --prefix ruby@3.3 2>/dev/null || true)"
+  fi
+  for candidate in "$prefix" /opt/homebrew/opt/ruby@3.3 /usr/local/opt/ruby@3.3; do
+    if [ -n "$candidate" ] && [ -x "$candidate/bin/ruby" ]; then
+      export PATH="$candidate/bin:$PATH"
+      break
+    fi
+  done
+fi
+
+if ! command -v ruby >/dev/null 2>&1 || ! ruby -e 'exit RUBY_VERSION.match?(/\A3\.[234]\./)' ; then
+  echo 'This project uses Ruby 3.2–3.4. Ruby 3.3 is recommended.' >&2
+  echo 'On a Mac with Homebrew, run brew install ruby@3.3 and retry.' >&2
+  exit 1
+fi
+
+version="$(awk '/^BUNDLED WITH/ {getline; print $1}' Gemfile.lock)"
+[ -n "$version" ] || { echo 'Missing Bundler version in Gemfile.lock' >&2; exit 1; }
+export PATH="$(ruby -rrubygems -e 'print Gem.bindir'):$PATH"
+action="$1"
+shift
+
+if [ "$action" = setup ]; then
+  ruby -v
+  if ! ruby -rrubygems -e 'exit !Gem::Specification.find_all_by_name("bundler", ARGV.first).empty?' "$version"; then
+    ruby -S gem install bundler -v "$version" --no-document
+  fi
+  exec ruby -S bundle "_${version}_" install
+fi
+
+case "$action" in
+  serve|build) set -- jekyll "$action" "$@" ;;
+  pages) set -- ruby scripts/pages.rb "$@" ;;
+  preview) set -- ruby scripts/preview.rb ;;
+  options) set -- ruby scripts/writer-options.rb ;;
+  list|check|new|publish|unpublish) set -- ruby scripts/blog.rb "$action" "$@" ;;
+  *) echo 'Unknown command. Run bash scripts/diy help.' >&2; exit 1 ;;
+esac
+exec ruby -S bundle "_${version}_" exec "$@"

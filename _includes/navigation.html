@@ -1,0 +1,31 @@
+{%- assign active_section = page.section -%}
+{%- if page.layout == 'post' -%}
+  {%- assign page_category = page.categories | first | default: page.kind | default: 'note' -%}
+  {%- assign active_section = site.data.kinds[page_category].section -%}
+{%- endif -%}
+{% if include.mode == 'mobile' %}
+<nav class="mobile-nav d-lg-none" aria-label="Mobile navigation">
+{% else %}
+<nav class="desktop-nav d-none d-lg-flex" aria-label="Main navigation">
+{% endif %}
+  {% for item in site.data.navigation %}
+    {% if item.dropdown %}
+      {% if include.mode == 'desktop' %}
+        <div class="dropdown">
+          <button class="menu-link" id="topic-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"{% if active_section == item.key %} aria-current="true"{% endif %}>
+            {{ item.label | escape }} {% include icon.html name="down" %}
+          </button>
+          <div class="dropdown-menu" id="topic-menu" aria-labelledby="topic-toggle">
+            {% include sidebar/topic-links.html dropdown=true %}
+          </div>
+        </div>
+      {% endif %}
+    {% elsif include.mode == 'mobile' or item.mobile_only != true %}
+      <a href="{{ item.url | relative_url }}"{% if include.mode == 'desktop' %} class="menu-link"{% endif %}{% if active_section == item.key %} aria-current="page"{% endif %}>
+        {%- if include.mode == 'mobile' %}{% include icon.html name=item.icon %}{% endif -%}
+        {{ item.label | escape }}
+        {%- if item.key == 'saved' %}<span class="count">0</span>{% endif -%}
+      </a>
+    {% endif %}
+  {% endfor %}
+</nav>

@@ -1,0 +1,8 @@
+{% assign ordered_topics = site.topics | sort: "order" %}
+{% for topic in ordered_topics %}
+  {% assign in_topic = site.posts | where_exp: "entry", "entry.topics contains topic.key" %}
+  <a data-topic="{{ topic.key }}" href="{{ topic.url | relative_url }}"{% if include.dropdown %} class="dropdown-item"{% endif %}{% if page.url == topic.url %} aria-current="page"{% endif %}>
+    {% include icon.html name=topic.icon %}
+    <span>{{ topic.title | escape }}</span><span class="count">{{ in_topic.size }}</span>
+  </a>
+{% endfor %}

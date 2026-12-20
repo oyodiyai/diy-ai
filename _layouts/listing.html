@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% if page.collection == 'topics' %}
+  {% assign matches = site.posts | where_exp: "item", "item.topics contains page.key" %}
+{% else %}
+  {% assign matches = site.posts | where_exp: "item", "item.categories contains page.kind or item.kind == page.kind" %}
+{% endif %}
+<div id="view-heading">
+  <h1>{{ page.title | escape }} <span class="list-count">{{ matches.size }} post{% if matches.size != 1 %}s{% endif %}</span></h1>
+  <a href="{{ '/categories/' | relative_url }}">All categories and topics</a>
+</div>
+{{ content }}
+{% include post-list.html entries=matches paged=true %}

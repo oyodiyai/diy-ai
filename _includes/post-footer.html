@@ -1,0 +1,9 @@
+<footer class="post-footer">
+  <span>By <a href="{{ '/about/' | relative_url }}" rel="author">{{ include.entry.author | default: site.author | escape }}</a></span>
+  <div class="tags">
+    {% for key in include.entry.topics %}
+      {% assign label = site.topics | where: "key", key | first %}
+      {% if label %}<a href="{{ label.url | relative_url }}">{{ label.title | escape }}</a>{% endif %}
+    {% endfor %}
+  </div>
+</footer>

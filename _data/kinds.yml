@@ -1,0 +1,22 @@
+# Each article has one category, plus as many subject topics as it needs.
+tutorial:
+  label: Tutorial
+  name: Tutorials
+  section: tutorials
+  url: /tutorials/
+  icon: code
+  description: Step-by-step instructions and code you can run.
+project:
+  label: Project
+  name: Projects
+  section: projects
+  url: /projects/
+  icon: project
+  description: Small applications to build, test and adapt.
+note:
+  label: Note
+  name: Notes
+  section: notes
+  url: /notes/
+  icon: note
+  description: Short explanations of AI concepts and experiments.

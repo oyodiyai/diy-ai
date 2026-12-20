@@ -1,0 +1,5 @@
+{%- assign reading_time = include.entry.minutes -%}
+{%- unless reading_time -%}
+  {%- assign reading_time = include.entry.content | strip_html | number_of_words | divided_by: 200.0 | ceil | at_least: 1 -%}
+{%- endunless -%}
+{{ reading_time }} min read

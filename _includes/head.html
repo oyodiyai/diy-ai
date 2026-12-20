@@ -1,0 +1,21 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 165 | escape_once }}">
+  <meta name="theme-color" content="#ffffff">
+  <title>{% if page.layout == 'home' %}{{ site.title | escape }} — {{ site.tagline | escape }}{% if paginator.page > 1 %} · Page {{ paginator.page }}{% endif %}{% else %}{{ page.title | escape }} — {{ site.title | escape }}{% endif %}</title>
+  {% if page.noindex %}
+    <meta name="robots" content="noindex">
+  {% elsif site.url and site.url != '' %}
+    <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/mark.svg' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/inter/InterVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/lora/Lora_400Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/vendor/bootstrap/bootstrap.min.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script defer src="{{ '/assets/vendor/bootstrap/bootstrap.bundle.min.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/search-index.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/browse.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</head>

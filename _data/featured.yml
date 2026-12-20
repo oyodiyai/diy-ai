@@ -1,0 +1,5 @@
+# Use the post filename without its date or .md extension.
+# Choose an illustration from the three CSS sprite classes used here.
+- { slug: local-model,          art: laptop }
+- { slug: embeddings,           art: cubes }
+- { slug: testing-an-assistant, art: check-list }

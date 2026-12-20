@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<div id="post-list">
+  {% include post-card.html entry=page single=true body=content %}
+</div>
+{% if page.previous or page.next %}
+<nav class="adjacent-posts" aria-label="Adjacent posts">
+  {% if page.previous %}
+    <a class="card" href="{{ page.previous.url | relative_url }}" rel="prev">
+      <span>Older post</span>{{ page.previous.title | escape }}
+    </a>
+  {% endif %}
+  {% if page.next %}
+    <a class="card" href="{{ page.next.url | relative_url }}" rel="next">
+      <span>Newer post</span>{{ page.next.title | escape }}
+    </a>
+  {% endif %}
+</nav>
+{% endif %}
+<nav id="paging" aria-label="Post navigation">
+  <a href="{{ '/' | relative_url }}">All posts</a>
+  <a href="{{ '/archive/' | relative_url }}">Archive</a>
+</nav>

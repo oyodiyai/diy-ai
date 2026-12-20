@@ -1,0 +1,11 @@
+<div class="post-meta">
+  <a class="kind {{ include.category_id | escape }}" href="{{ include.category.url | relative_url }}">{% include icon.html name=include.category.icon %}{{ include.category.label | escape }}</a>
+  <time datetime="{{ include.entry.date | date_to_xmlschema }}">
+    <span class="d-none d-sm-inline">{{ include.entry.date | date: "%B %-d, %Y" }}</span>
+    <span class="d-sm-none">{{ include.entry.date | date: "%b %-d, %Y" }}</span>
+  </time>
+  <span class="read-time">{% include icon.html name="clock" %}{% include duration.html entry=include.entry %}</span>
+  <button class="icon-button save" type="button" aria-pressed="false" aria-label="Save post" title="Save post">
+    {% include icon.html name="save" %}<span class="save-label">Save</span>
+  </button>
+</div>

@@ -1,0 +1,28 @@
+---
+layout: default
+permalink: /categories/
+title: Categories
+section: categories
+---
+<section class="card reading-card categories">
+  <div class="directory-heading">
+    <h1>Categories</h1>
+    <a href="{{ '/archive/' | relative_url }}">View archive</a>
+  </div>
+  <nav aria-label="Post categories">
+    {% for pair in site.data.kinds %}
+      {% assign key = pair[0] %}
+      {% assign category = pair[1] %}
+      {% assign group = site.posts | where_exp: "entry", "entry.categories contains key or entry.kind == key" %}
+      <a class="category-row" href="{{ category.url | relative_url }}">
+        <span class="kind {{ key | escape }}">{% include icon.html name=category.icon %}</span>
+        <span><strong>{{ category.name | escape }}</strong><small>{{ category.description | escape }}</small></span>
+        <span class="count">{{ group.size }} post{% if group.size != 1 %}s{% endif %}</span>
+      </a>
+    {% endfor %}
+  </nav>
+  <h2>Topics</h2>
+  <nav class="category-topics" aria-label="Topics">
+    {% include sidebar/topic-links.html %}
+  </nav>
+</section>

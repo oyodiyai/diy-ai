@@ -1,0 +1,18 @@
+---
+layout: default
+permalink: /saved/
+title: Saved posts
+noindex: true
+section: saved
+---
+{% include view-heading.html title=page.title %}
+<noscript><p>Enable JavaScript to see the posts saved in this browser.</p></noscript>
+<div id="saved-empty" class="card reading-card" hidden>
+  <p>Use the bookmark icon on a post to save it here.</p>
+  <a href="{{ '/' | relative_url }}">Browse all posts</a>
+</div>
+<div id="post-list" data-saved-only data-paged>
+  {% for entry in site.posts %}
+    {% include post-card.html entry=entry saved=true %}
+  {% endfor %}
+</div>
